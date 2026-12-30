@@ -12,6 +12,15 @@ Agenda con astrología. La pantalla principal es la agenda del día (con «El ci
 - **Cada cambio sube el número de versión**: `Versión N · dd/mm/aaaa` en `web/index.html` (elemento `appVer`). Así se ve en la app si ya se actualizó.
 - El repositorio es público: **nunca** poner claves, contraseñas ni datos personales de nadie.
 
+## Trabajan dos personas a la vez (Erne y su ayudante)
+Los cambios de las dos valen igual y se suman. Para que no se pisen:
+1. **Antes de empezar cualquier cambio**: `git pull --rebase origin main` (traer lo último que subió la otra persona).
+2. Hacer el cambio y probarlo.
+3. **Justo antes de subir**: otra vez `git pull --rebase origin main`. Recién ahí poner la versión: **la última versión que haya en `web/index.html` + 1** (si la otra persona subió una versión mientras tanto, la tuya es la siguiente) y agregar su línea en `HISTORIA.md`.
+4. Subir (`git push origin main`). Si GitHub lo rechaza porque hay algo nuevo, repetir el paso 3.
+5. Si el pull marca un **conflicto** (las dos tocaron las mismas líneas): conservar **los dos** cambios, combinándolos; nunca borrar lo de la otra persona sin preguntar. Si no se pueden combinar, preguntar al usuario antes de elegir.
+6. Cambios grandes (rediseños, sacar secciones, cambiar cómo se guardan los datos): avisar en `HISTORIA.md` qué se cambió y por qué, así la otra persona lo ve.
+
 ## Reglas del código
 - `web/index.html` tiene todo (HTML, CSS y JS en un archivo). Es grande: buscar con grep y leer solo la parte necesaria.
 - **6 idiomas**: todo texto nuevo de pantalla va con `T('…')` y su fila en `web/idiomas-ui.js` (`[es, en, fr, pt, it, de]`). Las interpretaciones astrológicas están en `web/idioma-xx.js`.
